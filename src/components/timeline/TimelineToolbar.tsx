@@ -182,13 +182,13 @@ function ScreenCaptureControl({ onCapture }: { onCapture?: (blob: Blob) => void 
   return (
     <span className="cc-mic-group" title={error ?? undefined}>
       <TB
-        icon="monitor"
+        icon="video"
         active={recording}
         title={recording ? t('● 屏幕录制中，点击停止并导入时间轴') : error ?? t('录制屏幕（屏幕共享 → 视频轨）')}
         disabled={!onCapture}
         onClick={() => { void toggle(); }}
       />
-      {recording && <span title={t('屏幕录制中')} style={{ width: 8, height: 8, borderRadius: '50%', background: theme.danger, animation: 'cc-rec-pulse 1.2s ease-out infinite', flexShrink: 0 }} />}
+      {recording && <span title={t('屏幕录制中')} style={{ width: 8, height: 8, borderRadius: '50%', background: theme.accent, animation: 'cc-rec-pulse 1.2s ease-out infinite', flexShrink: 0 }} />}
     </span>
   );
 }

@@ -49,7 +49,7 @@ import { useTimelineTrackMenus } from './useTimelineTrackMenus';
 import { useTimelineMediaActions } from './useTimelineMediaActions';
 
 export function useTimelineController({
-  state, commands, playerRef, projectId, onRecordVoiceover, onRecordScreenCapture, shortcutApiRef,
+  state, commands, playerRef, projectId, onRecordVoiceover, shortcutApiRef,
   onReviewItem, onSlipPreview, onHoverPreviewFrameChange,
   selectedCaptions = [], onSelectCaption = () => {}, onMarqueeCaptionSelect = () => {},
   onDropExternalFiles,

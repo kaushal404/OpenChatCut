@@ -18,6 +18,18 @@
 </p>
 
 <p align="center">
+  <strong>Community fork maintained by Dev Kaushal</strong><br />
+  <sub>Forked from <a href="https://github.com/0xsline/OpenChatCut">0xsline/OpenChatCut</a>. Original project, authors, and license notices are retained.</sub>
+</p>
+
+<p align="center">
+  <a href="HOW-TO-SETUP.md"><img alt="Setup Guide" src="https://img.shields.io/badge/Setup-How_to_Set_Up-16A34A?style=for-the-badge" /></a>
+  <a href="https://github.com/kaushal404/OpenChatCut"><img alt="Dev Kaushal Fork" src="https://img.shields.io/badge/Fork-Dev_Kaushal-6D28D9?style=for-the-badge&logo=github&logoColor=white" /></a>
+</p>
+
+> **About this fork:** This is an independently maintained fork for practical improvements and easier setup. It is not the official upstream project. Please credit the original [OpenChatCut project](https://github.com/0xsline/OpenChatCut) when sharing or redistributing it.
+
+<p align="center">
   <a href="https://openchatcut.com/pro">
     <img src="https://img.shields.io/badge/OpenChatCut_Pro-Download_for_Desktop-FF5A1F?style=for-the-badge&logo=windows&logoColor=white" alt="Download OpenChatCut Pro for Desktop" height="40" />
   </a>
@@ -30,6 +42,7 @@
 <p align="center">
   <a href="#what-is-openchatcut">Introduction</a> ·
   <a href="#product-tour">Product Tour</a> ·
+  <a href="HOW-TO-SETUP.md">Setup Guide</a> ·
   <a href="#quick-start">Quick Start</a> ·
   <a href="#using-openchatcut-with-codex--claude-code">Agent / MCP</a> ·
   <a href="#community">Community</a> ·

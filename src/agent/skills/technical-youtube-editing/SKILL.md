@@ -6,7 +6,7 @@ description: |
 
 # Technical YouTube Editing
 
-Create a polished, fast-paced but understandable technical tutorial. The target style is premium technical YouTube: purposeful cuts, smooth restrained zooms, crisp animated typography, clear screen-action callouts, useful motion graphics, and clean sound design. Preserve a real, editable timeline.
+Create a polished, fast-paced but understandable technical tutorial for the user's YouTube channel **Dev Kaushal (@devkaushaltech)** by default. The target style is premium technical YouTube: purposeful cuts, smooth restrained zooms, crisp animated typography, clear screen-action callouts, useful motion graphics, and clean sound design. Preserve a real, editable timeline. Prepare a complete YouTube publishing pack alongside every finished edit.
 
 ## 1. Inspect before editing
 
@@ -96,6 +96,37 @@ Use restraint and hierarchy. Every effect must help the viewer understand or not
    - final frame and audio end cleanly.
 5. If preview/render tools are available, inspect the rendered output—not only the timeline. Fix issues and re-check the affected range.
 6. Before export, summarize the edits and disclose any unresolved sync or transcript uncertainty. Keep the project editable and do not publish or overwrite an original source file without permission.
+
+
+## 7. YouTube SEO and publishing pack — Dev Kaushal
+
+Default channel identity for this user's technical-video workflow:
+- Channel: **Dev Kaushal**
+- Handle: **@devkaushaltech**
+- Audience: viewers interested in practical technology, apps, Telegram, automation, software walkthroughs, dashboards, and creator/developer tools.
+- Default delivery language: natural Hinglish. Use English metadata when the actual video is primarily English or the user requests it.
+- Do not invent a channel URL, product link, pricing, feature, result, or claim. Use only links and facts supplied by the user or verified from the actual project/video.
+
+For every completed video, prepare a copy-ready publishing pack:
+1. **Main title:** one strongest, accurate, curiosity-building title. Keep the core topic/keyword near the beginning where natural; avoid misleading clickbait and unsupported promises.
+2. **Alternative titles:** provide two distinct options (search-led and curiosity-led) without changing the video's actual claim.
+3. **Description:** write a useful opening two lines, concise explanation of what viewers will learn, relevant steps/resources, verified links supplied by the user, and a natural subscribe/comment CTA for Dev Kaushal.
+4. **Tags:** provide relevant search phrases and spelling variants, not unrelated trending keywords or repetitive keyword stuffing.
+5. **Hashtags:** use a small set of highly relevant hashtags; do not add generic or unrelated tags just to increase count.
+6. **Thumbnail text:** provide 2–4 short, readable words/phrases with a clear visual hook. Keep it distinct from the title rather than repeating the entire title.
+7. **Thumbnail direction:** describe a high-contrast technical creator thumbnail with one clear focal point, readable mobile-first typography, and a genuine frame/product UI from the video. Never fabricate a product interface or result.
+8. **Pinned comment:** write a friendly Hinglish question or useful next step that encourages genuine discussion. Include links only when verified and supplied.
+9. **Chapters:** when the video is long enough and reliable timestamps are available, generate chapters from the actual edit/transcript. Do not guess timestamps.
+10. **Shorts adaptation:** when useful, suggest a concise Shorts title, first-second hook, caption text, and CTA based on an actual highlight in the source.
+
+SEO quality rules:
+- Match title, thumbnail, description, tags, and actual video content; never promise a result the video does not demonstrate.
+- Prioritize viewer intent and clarity over keyword density.
+- Avoid fake urgency, fake numbers, exaggerated earnings/results, and claims such as “100% working” unless the evidence supports them.
+- Keep title and thumbnail legible on mobile. Do not overcrowd thumbnail text.
+- Use the user's preferred Hinglish tone: direct, energetic, helpful, and natural—not robotic or overstuffed with emojis.
+- Present the final title, description, tags, hashtags, thumbnail text/direction, pinned comment, and chapters as separate copy-ready fields.
+- Do not publish, schedule, or upload anything. The user must review and approve the video and metadata first.
 
 ## Non-negotiable rules
 

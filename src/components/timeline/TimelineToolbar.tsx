@@ -108,6 +108,7 @@ interface TimelineToolbarProps {
   snapping: boolean;
   recorder: { recording: boolean; error: string | null; toggle: () => void };
   canRecord: boolean;
+  onRecordScreenCapture?: (blob: Blob) => void | Promise<void>;
   playing: boolean;
   /** painted imperatively by the playhead painter */
   timecodeRef: RefObject<HTMLSpanElement | null>;
@@ -120,9 +121,81 @@ interface TimelineToolbarProps {
   frameRateLock: string | null;
 }
 
+function ScreenCaptureControl({ onCapture }: { onCapture?: (blob: Blob) => void | Promise<void> }) {
+  const t = useT();
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
+  const [recording, setRecording] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const toggle = async () => {
+    if (recording) {
+      recorderRef.current?.stop();
+      setRecording(false);
+      return;
+    }
+    if (!onCapture || !navigator.mediaDevices?.getDisplayMedia || typeof MediaRecorder === 'undefined') {
+      setError(t('屏幕录制在当前浏览器中不可用'));
+      return;
+    }
+    try {
+      setError(null);
+      const stream = await navigator.mediaDevices.getDisplayMedia({
+        video: { frameRate: { ideal: 30, max: 60 } },
+        audio: false,
+      });
+      streamRef.current = stream;
+      chunksRef.current = [];
+      const mimeType = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']
+        .find((type) => MediaRecorder.isTypeSupported(type));
+      const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+      recorderRef.current = recorder;
+      recorder.ondataavailable = (event) => {
+        if (event.data.size > 0) chunksRef.current.push(event.data);
+      };
+      recorder.onerror = () => setError(t('屏幕录制失败，请重试'));
+      recorder.onstop = () => {
+        const blob = new Blob(chunksRef.current, { type: recorder.mimeType || 'video/webm' });
+        stream.getTracks().forEach((track) => track.stop());
+        streamRef.current = null;
+        recorderRef.current = null;
+        chunksRef.current = [];
+        if (blob.size > 0) void Promise.resolve(onCapture(blob)).catch(() => setError(t('录制文件导入失败，请重试')));
+      };
+      stream.getVideoTracks()[0]?.addEventListener('ended', () => {
+        if (recorder.state !== 'inactive') recorder.stop();
+        setRecording(false);
+      }, { once: true });
+      recorder.start(1000);
+      setRecording(true);
+    } catch (reason) {
+      streamRef.current?.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
+      setRecording(false);
+      setError(reason instanceof Error && reason.name === 'NotAllowedError'
+        ? t('屏幕录制已取消')
+        : t('无法启动屏幕录制，请检查浏览器权限'));
+    }
+  };
+
+  return (
+    <span className="cc-mic-group" title={error ?? undefined}>
+      <TB
+        icon="video"
+        active={recording}
+        title={recording ? t('● 屏幕录制中，点击停止并导入时间轴') : error ?? t('录制屏幕（屏幕共享 → 视频轨）')}
+        disabled={!onCapture}
+        onClick={() => { void toggle(); }}
+      />
+      {recording && <span title={t('屏幕录制中')} style={{ width: 8, height: 8, borderRadius: '50%', background: theme.accent, animation: 'cc-rec-pulse 1.2s ease-out infinite', flexShrink: 0 }} />}
+    </span>
+  );
+}
+
 export function TimelineToolbar({
   state, commands, editMode, placeMode, setPlaceMode, snapping,
-  recorder, canRecord, playing, timecodeRef, playheadFrame, total, captionsVisible,
+  recorder, canRecord, onRecordScreenCapture, playing, timecodeRef, playheadFrame, total, captionsVisible,
   zoom, setZoom, frameRateLock,
 }: TimelineToolbarProps) {
   const t = useT();
@@ -191,6 +264,7 @@ export function TimelineToolbar({
           <Icon name="chevronDown" size={13} />
         </span>
         {recorder.recording && <span title={t('录音中')} style={{ width: 8, height: 8, borderRadius: '50%', background: theme.accent, animation: 'cc-rec-pulse 1.2s ease-out infinite', flexShrink: 0 }} />}
+        <ScreenCaptureControl onCapture={onRecordScreenCapture} />
         <TimelineSpeedControl
           item={speedItem}
           onChange={(rate) => { if (speedItem) commands.setItemSpeed(speedItem.id, rate); }}

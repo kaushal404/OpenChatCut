@@ -16,6 +16,8 @@ export interface TimelineProps {
   projectId?: string;
   /** record a mic voiceover → upload the blob → drop it on an audio track */
   onRecordVoiceover?: (blob: Blob) => void;
+  /** Capture the display and import the resulting video into the media pool + V1. */
+  onRecordScreenCapture?: (blob: Blob) => void | Promise<void>;
   /** Filled by Timeline so Editor can bind the global shortcut dispatcher. */
   shortcutApiRef?: RefObject<TimelineShortcutApi | null>;
   onReviewItem?: (request: { itemId: string; frame: number; clientX: number; clientY: number }) => void;

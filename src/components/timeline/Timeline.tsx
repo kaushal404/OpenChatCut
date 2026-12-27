@@ -31,7 +31,7 @@ import { useTimelineController } from './useTimelineController';
 
 export function Timeline(props: TimelineProps) {
   const {
-    state, commands, playerRef, onRecordVoiceover, onReviewItem, onDropExternalFiles,
+    state, commands, playerRef, onRecordVoiceover, onRecordScreenCapture, onReviewItem, onDropExternalFiles,
     selectedCaptions, onSelectCaption, onMarqueeCaptionSelect,
     t, locale, total, empty, trackIds, indexes, innerRef, scrollRef,
     relinkInputRef, trackInsertInputRef, seekGestureRef,
@@ -85,6 +85,7 @@ export function Timeline(props: TimelineProps) {
         placeMode={placeMode} setPlaceMode={setPlaceMode}
         snapping={snapping}
         recorder={recorder} canRecord={!!onRecordVoiceover}
+        onRecordScreenCapture={onRecordScreenCapture}
         playing={playing}
         timecodeRef={toolbarTimecodeRef} playheadFrame={playheadRef.current} total={total}
         captionsVisible={captionsVisible}

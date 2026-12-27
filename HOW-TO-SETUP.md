@@ -99,6 +99,12 @@ Run checks after making code changes; a successful local start alone does not pr
 - This guide is for local development. It does not configure a public production deployment or multi-user hosting.
 - Check the upstream documentation and release notes for changes that may affect setup.
 
+## AGPL-3.0-or-later: important before redistribution or hosting
+
+This fork retains the upstream AGPL-3.0-or-later license. Keep the original license, copyright, and author notices intact; identify your modifications and their dates; and do not add restrictions that remove users’ AGPL rights. If you distribute a modified build, provide its Corresponding Source as required by the license. If you host a modified version that people use remotely over a network, AGPL section 13 requires a prominent, no-charge source offer to those users. The source must correspond to the version actually running and include the Corresponding Source required by the license.
+
+Read the [AGPL compliance notes](LICENSE-COMPLIANCE.md) before publishing a build or opening a public hosted service. The notes include a release checklist. A documentation link alone does not prove that a running deployment meets these requirements; the application UI and deployed revision must also be checked.
+
 ## Original project and fork credit
 
 - Original project: [0xsline/OpenChatCut](https://github.com/0xsline/OpenChatCut)

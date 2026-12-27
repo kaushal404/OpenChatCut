@@ -27,7 +27,7 @@
   <a href="https://github.com/kaushal404/OpenChatCut"><img alt="Dev Kaushal Fork" src="https://img.shields.io/badge/Fork-Dev_Kaushal-6D28D9?style=for-the-badge&logo=github&logoColor=white" /></a>
 </p>
 
-> **About this fork:** This is an independently maintained fork for practical improvements and easier setup. It is not the official upstream project. Please credit the original [OpenChatCut project](https://github.com/0xsline/OpenChatCut) when sharing or redistributing it.
+> **About this fork:** This is an independently maintained fork for practical improvements and easier setup. It is not the official upstream project. Please credit the original [OpenChatCut project](https://github.com/0xsline/OpenChatCut) when sharing or redistributing it. See [AGPL compliance notes](LICENSE-COMPLIANCE.md) for source-offer and attribution requirements.
 
 <p align="center">
   <a href="https://openchatcut.com/pro">
@@ -701,7 +701,8 @@ See the bilingual [`CHANGELOG.md`](CHANGELOG.md) for notable changes, or browse 
 
 ## License
 
-OpenChatCut is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE).
+OpenChatCut is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE). This community fork retains the upstream license and notices. If you distribute a modified build or host a modified version for remote network users, review the [AGPL compliance notes](LICENSE-COMPLIANCE.md), especially the Corresponding Source and section 13 source-offer requirements.
+
 Third-party components and assets remain subject to their respective licenses.
 
 ---

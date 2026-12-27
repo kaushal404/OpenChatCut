@@ -195,6 +195,26 @@ export const CREATIVE_SKILL_METADATA: CreativeSkillMetadata[] = [
       '导出前检查'
     ]
   }
+  {
+    id: '11111111-1240-4000-8000-000000000017',
+    slug: 'technical-youtube-editing',
+    name: 'Technical YouTube Editing',
+    nameZh: '技术类 YouTube 视频剪辑',
+    summary: '从屏幕录制和配音制作节奏紧凑、字幕准确、动效专业且可继续编辑的技术教程视频。',
+    scenarios: [
+      'technical-youtube-editing',
+      'technical-tutorial',
+      'screen-recording',
+      'software-demo',
+      'coding-tutorial',
+      'app-walkthrough',
+      'dashboard-demo',
+      'api-tutorial',
+      'hinglish-video',
+      '技术教程',
+      '软件演示'
+    ]
+  },
 ];
 
 export const CREATIVE_SKILLS: SkillDefinition[] = CREATIVE_SKILL_METADATA.flatMap((metadata) => {
